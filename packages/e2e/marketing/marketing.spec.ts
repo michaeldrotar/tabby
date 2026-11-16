@@ -679,7 +679,11 @@ test('sample tabs support batch work, local search, appearance, and reset', asyn
   }
   const initialColor = await selectedColor()
   await demo.getByRole('button', { name: 'Arcade theme', exact: true }).click()
-  await expect.poll(selectedColor).not.toBe(initialColor)
+  await expect(demo.locator('[data-surface]')).not.toHaveCSS(
+    '--background',
+    '#f5f5f4',
+  )
+  await expect.poll(selectedColor).toBe(initialColor)
   await expectAppearanceSynced()
   await expect(firstTab.getByRole('option')).toHaveAttribute(
     'aria-selected',
