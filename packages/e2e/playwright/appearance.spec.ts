@@ -269,7 +269,9 @@ test('keeps incognito and seasonal choices independent', async ({
     await expect(image).toBeVisible()
     await expect
       .poll(() =>
-        image.evaluate((node) => node.complete && node.naturalWidth > 0),
+        image.evaluate(
+          (node: HTMLImageElement) => node.complete && node.naturalWidth > 0,
+        ),
       )
       .toBe(true)
   }
