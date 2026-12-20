@@ -1,3 +1,4 @@
+import { CatEye } from '@extension/ui/CatEye'
 import { useEffect, useEffectEvent, useId, useRef } from 'react'
 import { CatFace } from './CatFace'
 import { assets } from './content'
@@ -159,14 +160,7 @@ export const BannerCat = () => {
                 stroke="#031a39"
                 strokeWidth="2"
               />
-              <circle
-                className="banner-cat-pupil"
-                cx={x}
-                cy="78"
-                r="6"
-                fill="#031a39"
-              />
-              <circle cx={x + 2} cy="75" r="2" fill="white" />
+              <CatEye x={x} y={75} className="banner-cat-eye" />
             </g>
           ))}
         </g>

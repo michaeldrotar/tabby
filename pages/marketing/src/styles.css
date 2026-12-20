@@ -1803,9 +1803,9 @@ html:has(.site--releases) {
   .banner-cat-surprise ellipse {
     ry: calc(16px + var(--cat-wide, 0) * 8px);
   }
-  .banner-cat-pupil {
-    r: calc(13px - var(--cat-wide, 0) * 7px);
-    cy: calc(75px + var(--cat-wide, 0) * 3px);
+  .banner-cat-eye {
+    transform: scale(calc(1 - var(--cat-wide, 0) * 0.5));
+    transform-origin: 0 0;
   }
   .banner-cat-shadow {
     transform: scaleX(calc(1 - var(--cat-wide, 0) * 0.5));

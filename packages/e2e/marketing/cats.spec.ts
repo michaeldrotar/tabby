@@ -57,7 +57,7 @@ const renderFaces = (faces: Locator, points: [number, number][]) =>
     }
   }, points)
 
-test('all four cats share the same resting face with smooth eye surrounds', async ({
+test('all four cats share cream eyebrows, irises, pupils, and glimmer', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -69,11 +69,23 @@ test('all four cats share the same resting face with smooth eye surrounds', asyn
   const artwork = await renderFaces(faces, [
     [40, 58],
     [90, 58],
+    [39, 75],
+    [89, 75],
+    [39, 65],
+    [89, 65],
+    [35, 71],
+    [85, 71],
   ])
   expect(artwork.differences).toEqual([0, 0, 0])
   expect(artwork.samples[0]).toEqual([
-    [253, 150, 48, 255],
-    [253, 150, 48, 255],
+    [252, 243, 227, 254],
+    [252, 244, 228, 254],
+    [10, 16, 22, 255],
+    [10, 16, 22, 255],
+    [3, 26, 57, 255],
+    [3, 26, 57, 255],
+    [255, 255, 255, 255],
+    [255, 255, 255, 255],
   ])
 })
 
@@ -92,10 +104,14 @@ test('surprise eyes cover the resting pupils throughout the transition', async (
     [28, 75],
     [78, 75],
     [39, 77],
+    [39, 68],
+    [36, 72],
   ])
   expect(artwork.samples[0]).toEqual([
     [255, 245, 228, 255],
     [255, 245, 228, 255],
+    [10, 16, 22, 255],
     [3, 26, 57, 255],
+    [255, 255, 255, 255],
   ])
 })
