@@ -1,6 +1,6 @@
 # Chrome Web Store listing — Tabby
 
-Last updated: 2026-11-16
+Last updated: 2026-12-19
 
 Publishing reference for Tabby's store listing, images, permissions explanations, privacy disclosures, and submission records. Detailed release notes are linked from the version history.
 
@@ -72,6 +72,10 @@ For help or feedback, visit https://github.com/michaeldrotar/tabby/issues.
 | Marquee promo tile         | 1400 × 560    | Ready  | [Marquee promo tile](product/promotional-assets/promo-tiles/marquee-1400-560.jpg) |
 
 Screenshots show the current product with realistic sample tabs, readable labels, and no development controls.
+
+The store icon, seasonal icons, screenshots, and promotional tiles use Tabby's dark eyes with centered pupils and matching glimmers. The heart-eyes icon retains its heart-shaped expression.
+
+Run `pnpm exec tsx packages/e2e/brand-assets/generate.ts` to export the brand and extension PNGs from the [source artwork](product/brand/source-art/), shared [eye drawing](packages/ui/lib/CatEye.ts), and [seasonal placements](product/brand/seasonalEyes.ts).
 
 The theme screenshot shows full Tab Manager previews in Porcelain, Graphite, and Arcade, including light and dark mode.
 
@@ -146,6 +150,8 @@ Appearance preferences, an unfinished search query and its scope, recent search 
 **Homepage:** [Tabby website](https://www.gettabby.org/).
 
 ## Version history
+
+Version 1.9.0 includes refined everyday and seasonal Tabby icons with centered pupils and smaller matching glimmers. See its [release notes](product/releases/v1.9.0-new-release.md).
 
 Version 1.8.0 fixes adding tabs to existing groups in other windows and keeps context menus steady while moving between actions and submenus. It includes a compact search scope picker, shortcuts for changing scopes, a current-window search default from the Tab Manager, a clickable X to close search, global shortcuts for opening search and the tab manager, plus illustrated guides for changing Tabby’s side panel position through Chrome Panels and editing shortcuts in Chrome. The Tab Manager supports unpinning from its pin indicator, quick hints for tab actions, distinct duplicate badges, a brush-marked action to remove duplicates, and simpler tab rows without activity times. Keyboard actions include expanding or collapsing groups, choosing group colors with numbered shortcuts, removing duplicates, and closing other tabs or tabs below. It also includes clearer labels and counts for copying titles and URLs, and a left-edge bar reserved for the active tab. The window picker shows group counts alongside tab counts. A shared window-focus preference controls window picking and moves, with Shift temporarily reversing the selected behavior. Each panel keeps its chosen window while tabs move without changing window focus, and returns to its own window when focus changes. Clicking a tab in another window selects it; Enter brings the tab, its window, and its Tab Manager forward. See its [release notes](product/releases/v1.8.0-more-control-smoother-browsing.md).
 
