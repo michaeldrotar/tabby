@@ -215,12 +215,8 @@ for (const theme of ['dark', 'light'] as const) {
         themeLightForeground: 'gray',
         themeLightAccent: 'indigo',
       })
-      await expect(page.locator('[data-surface]')).toHaveAttribute(
-        'data-theme-background',
-        'stone',
-      )
       const warmCanvas = await color(shell)
-      expect(warmCanvas[0]!).toBeGreaterThan(warmCanvas[2]!)
+      expect(warmCanvas[0]! - warmCanvas[2]!).toBeGreaterThan(15)
       await option.click()
       await row.hover()
       for (const text of ['Project notes', 'docs.google.com'])

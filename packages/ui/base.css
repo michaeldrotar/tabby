@@ -69,8 +69,9 @@ dialog {
   --background-base: theme(colors.gray.500);
 }
 
+/* Chrome drops the hue of near-gray hex colors, so zinc and stone start from OKLCH. */
 [data-theme-background='zinc'] {
-  --background-base: theme(colors.zinc.500);
+  --background-base: oklch(55.166% 0.0138 286.051);
 }
 
 [data-theme-background='neutral'] {
@@ -78,7 +79,7 @@ dialog {
 }
 
 [data-theme-background='stone'] {
-  --background-base: theme(colors.stone.500);
+  --background-base: oklch(55.34% 0.01163 57.994);
 }
 
 [data-surface][data-theme='light'] {
@@ -133,11 +134,11 @@ dialog {
 }
 
 [data-theme='light'][data-theme-foreground='zinc'] {
-  --foreground: oklch(from theme(colors.zinc.500) 0.34 0.045 h);
+  --foreground: oklch(from oklch(55.166% 0.0138 286.051) 0.34 0.045 h);
 }
 
 [data-theme='dark'][data-theme-foreground='zinc'] {
-  --foreground: oklch(from theme(colors.zinc.500) 0.88 0.04 h);
+  --foreground: oklch(from oklch(55.166% 0.0138 286.051) 0.88 0.04 h);
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --muted: theme(colors.zinc.400);
@@ -157,11 +158,11 @@ dialog {
 }
 
 [data-theme='light'][data-theme-foreground='stone'] {
-  --foreground: oklch(from theme(colors.stone.500) 0.34 0.055 h);
+  --foreground: oklch(from oklch(55.34% 0.01163 57.994) 0.34 0.055 h);
 }
 
 [data-theme='dark'][data-theme-foreground='stone'] {
-  --foreground: oklch(from theme(colors.stone.500) 0.88 0.05 h);
+  --foreground: oklch(from oklch(55.34% 0.01163 57.994) 0.88 0.05 h);
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --muted: theme(colors.stone.400);
