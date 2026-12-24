@@ -122,7 +122,13 @@ test('the homepage welcomes visitors and the companion winks once after a quiet 
   await page.clock.runFor(100)
   await page.clock.fastForward(1000)
   await expect(cat).toHaveAttribute('data-winking', 'false')
-  await page.evaluate(() => window.scrollBy({ top: -10, behavior: 'instant' }))
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        window.addEventListener('scroll', () => resolve(), { once: true })
+        window.scrollBy({ top: -10, behavior: 'instant' })
+      }),
+  )
   await page.clock.runFor(100)
   await page.clock.fastForward(1100)
   await expect(cat).toHaveAttribute('data-winking', 'false')

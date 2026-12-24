@@ -42,6 +42,8 @@ Use Tab and Shift+Tab to move between window controls, tab and window lists, New
 
 Make Tabby comfortable to use
 
+Grouped tabs use their group’s color for highlights and selection in light and dark mode.
+
 Choose from fifteen coordinated colorful and tonal themes, each with a light and dark version. Try contrasting hues or a quieter single-color palette. Choose seasonal Tabby icons for holidays throughout the year. Clear selection and focus indicators help you keep your place with the mouse or keyboard. Screen readers announce search results and the selected item, and settings menus follow your preference for reduced animation. Routine tab actions finish quietly. Notifications explain errors and partial results, and copy actions confirm when text reaches your clipboard.
 
 New installs and extension updates start with Porcelain’s quiet neutral surfaces and warm highlights in System mode. Choose another theme in Options at any time.
@@ -151,7 +153,7 @@ Appearance preferences, an unfinished search query and its scope, recent search 
 
 ## Version history
 
-Version 1.9.0 includes refined everyday and seasonal Tabby icons with centered pupils and smaller matching glimmers. See its [release notes](product/releases/v1.9.0-new-release.md).
+Version 1.9.0 includes refined everyday and seasonal Tabby icons with centered pupils and smaller matching glimmers. Grouped tab highlights and selections follow the group’s color in light and dark mode. See its [release notes](product/releases/v1.9.0-new-release.md).
 
 Version 1.8.0 fixes adding tabs to existing groups in other windows and keeps context menus steady while moving between actions and submenus. It includes a compact search scope picker, shortcuts for changing scopes, a current-window search default from the Tab Manager, a clickable X to close search, global shortcuts for opening search and the tab manager, plus illustrated guides for changing Tabby’s side panel position through Chrome Panels and editing shortcuts in Chrome. The Tab Manager supports unpinning from its pin indicator, quick hints for tab actions, distinct duplicate badges, a brush-marked action to remove duplicates, and simpler tab rows without activity times. Keyboard actions include expanding or collapsing groups, choosing group colors with numbered shortcuts, removing duplicates, and closing other tabs or tabs below. It also includes clearer labels and counts for copying titles and URLs, and a left-edge bar reserved for the active tab. The window picker shows group counts alongside tab counts. A shared window-focus preference controls window picking and moves, with Shift temporarily reversing the selected behavior. Each panel keeps its chosen window while tabs move without changing window focus, and returns to its own window when focus changes. Clicking a tab in another window selects it; Enter brings the tab, its window, and its Tab Manager forward. See its [release notes](product/releases/v1.8.0-more-control-smoother-browsing.md).
 
