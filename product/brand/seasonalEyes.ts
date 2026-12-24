@@ -14,6 +14,17 @@ export const baseEyes: EyePlacement = {
   ry: 11.8,
 }
 
+export const incognitoEyes: Record<string, EyePlacement | null> = {
+  ninja: { left: 38.5, right: 78.5, y: 75.5, rx: 9.5, ry: 9.5 },
+  spy: null,
+  ghost: { left: 40.75, right: 84.75, y: 70, rx: 10.25, ry: 10.25 },
+}
+
+export const incognitoConceptEyes: Record<string, EyePlacement> = {
+  bandit: { left: 38.5, right: 77.5, y: 72.5, rx: 9.75, ry: 9.75 },
+  disguise: { left: 40.75, right: 85.5, y: 73.5, rx: 10, ry: 10 },
+}
+
 export const seasonalEyes: Record<string, EyePlacement | null> = {
   'christmas-candy-cane-scarf': {
     left: 40.5,

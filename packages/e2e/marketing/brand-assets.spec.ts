@@ -1,25 +1,43 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { baseEyes, seasonalEyes } from '../../../product/brand/seasonalEyes'
+import {
+  baseEyes,
+  incognitoConceptEyes,
+  incognitoEyes,
+  seasonalEyes,
+} from '../../../product/brand/seasonalEyes'
 
-test('brand and seasonal PNGs retain matching pupils and glimmer at their declared sizes', async ({
+test('Tabby PNGs retain matching pupils and glimmer at their declared sizes', async ({
   page,
 }) => {
   const root = new URL('../../../', import.meta.url)
   const entries = [
-    { prefix: 'tabby-face', eyes: baseEyes },
-    ...Object.entries(seasonalEyes).map(([name, eyes]) => ({
-      prefix: `seasonal-icons/${name}`,
+    ...[
+      { prefix: 'tabby-face', eyes: baseEyes },
+      ...Object.entries(seasonalEyes).map(([name, eyes]) => ({
+        prefix: `seasonal-icons/${name}`,
+        eyes,
+      })),
+      ...Object.entries(incognitoEyes).map(([name, eyes]) => ({
+        prefix: `incognito-icons/${name}`,
+        eyes,
+      })),
+    ].map((entry) => ({
+      ...entry,
+      prefix: `chrome-extension/public/${entry.prefix}`,
+      sizes: [16, 32, 48, 128],
+    })),
+    ...Object.entries(incognitoConceptEyes).map(([name, eyes]) => ({
+      prefix: `product/brand/incognito-icons/concepts/${name}`,
       eyes,
+      sizes: [128, 1254],
     })),
   ]
   const images = await Promise.all(
-    entries.map(async ({ prefix, eyes }) => {
+    entries.map(async ({ prefix, eyes, sizes }) => {
       let fullSize = Buffer.alloc(0)
-      for (const size of [16, 32, 48, 128]) {
-        const png = await readFile(
-          new URL(`chrome-extension/public/${prefix}-${size}.png`, root),
-        )
+      for (const size of sizes) {
+        const png = await readFile(new URL(`${prefix}-${size}.png`, root))
         expect([png.readUInt32BE(16), png.readUInt32BE(20)], prefix).toEqual([
           size,
           size,

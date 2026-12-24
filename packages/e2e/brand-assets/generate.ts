@@ -3,7 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { baseEyes, seasonalEyes } from '../../../product/brand/seasonalEyes'
+import {
+  baseEyes,
+  incognitoConceptEyes,
+  incognitoEyes,
+  seasonalEyes,
+} from '../../../product/brand/seasonalEyes'
 import { CAT_EYE_RADIUS, CatEye } from '../../ui/lib/CatEye'
 import type { EyePlacement } from '../../../product/brand/seasonalEyes'
 
@@ -45,6 +50,24 @@ const sources = await Promise.all(
           ]
         : []
     }),
+    ...Object.entries(incognitoEyes).flatMap(([name, eyes]) =>
+      eyes
+        ? [
+            {
+              path: `chrome-extension/public/incognito-icons/${name}-128.png`,
+              artwork: `incognito-${name}.png`,
+              eyes,
+              sizes,
+            },
+          ]
+        : [],
+    ),
+    ...Object.entries(incognitoConceptEyes).map(([name, eyes]) => ({
+      path: `product/brand/incognito-icons/concepts/${name}-128.png`,
+      artwork: `incognito-${name}.png`,
+      eyes,
+      sizes: [128, 1254],
+    })),
   ].map(async (source) => ({
     ...source,
     data: `data:image/png;base64,${(await readFile(file(`product/brand/source-art/${source.artwork}`))).toString('base64')}`,
