@@ -1276,6 +1276,76 @@ describe('TabManager presentation', () => {
     expect(outside).toHaveFocus()
   })
 
+  it('moves focus on while the closed tab is still animating out', () => {
+    const tabs = [
+      { id: 10, title: 'Tabby' },
+      { id: 11, title: 'Notes' },
+    ]
+    const view = (ids: number[], focused: number) => (
+      <Surface motion="full">
+        <TabManager
+          model={{
+            ...model,
+            windows: [
+              {
+                ...model.windows[0]!,
+                groups: [],
+                tabs: tabs.filter((tab) => ids.includes(tab.id)),
+              },
+            ],
+            focusedItem: { type: 'tab', id: focused },
+          }}
+          onIntent={vi.fn()}
+        />
+      </Surface>
+    )
+    const { rerender } = render(view([10, 11], 10))
+    const closing = screen.getByRole('option', { name: 'Tab: Tabby' })
+    closing.focus()
+    rerender(view([11], 11))
+    expect(closing).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Tab: Notes' })).toHaveFocus()
+  })
+
+  it('leaves focus alone once it has moved outside during an exit', async () => {
+    const view = (next: TabManagerViewModel) => (
+      <>
+        <Surface motion="full">
+          <TabManager model={next} onIntent={vi.fn()} />
+        </Surface>
+        <button>Outside</button>
+      </>
+    )
+    const windows = [
+      ...model.windows,
+      {
+        id: 2,
+        title: 'Reading',
+        groups: [],
+        tabs: [{ id: 11, title: 'Notes' }],
+      },
+    ]
+    const { container, rerender } = render(
+      view({ ...model, windows, windowPicker: true }),
+    )
+    const choice = container.querySelector<HTMLElement>('[data-window-choice]')!
+    choice.focus()
+    const chosen: TabManagerViewModel = {
+      ...model,
+      windows,
+      viewedWindowId: 2,
+      focusedItem: { type: 'tab', id: 11 },
+    }
+    rerender(view(chosen))
+    expect(choice).toBeInTheDocument()
+    const outside = screen.getByRole('button', { name: 'Outside' })
+    outside.focus()
+    await screen.findByRole('option', { name: 'Tab: Notes' })
+    outside.blur()
+    rerender(view({ ...chosen, windows: [...windows] }))
+    expect(document.body).toHaveFocus()
+  })
+
   it('does not move DOM focus to a mirrored instance when shared logical focus changes', () => {
     const onIntent = vi.fn()
     const pair = (next: TabManagerViewModel) => (

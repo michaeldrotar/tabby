@@ -13,3 +13,12 @@ export const getTabManagerFocusSelector = (
         : item.type === 'group'
           ? `[data-group-id="${item.id}"] [data-group-option]`
           : `[data-nav-type="window"][data-nav-id="${item.id}"]`
+
+/** Skips the inert copy of an item that is still animating out of its old place. */
+export const findFocusTarget = (
+  root: Element | null | undefined,
+  selector: string,
+) =>
+  Array.from(root?.querySelectorAll<HTMLElement>(selector) ?? []).find(
+    (candidate) => !candidate.closest('[inert]'),
+  )

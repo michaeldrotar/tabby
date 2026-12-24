@@ -13,7 +13,7 @@ import {
   useShouldSettleMotion,
 } from '../useShouldReduceMotion'
 import { cn } from '../utils/cn'
-import { getTabManagerFocusSelector } from './itemFocus'
+import { findFocusTarget, getTabManagerFocusSelector } from './itemFocus'
 import { ModeTransitionEffect } from './ui/ModeTransitionEffect'
 import { TabManagerActionBar } from './ui/TabManagerActionBar'
 import { TabManagerShell } from './ui/TabManagerShell'
@@ -269,6 +269,13 @@ const PaneTransition = ({
       {children}
     </motion.div>
   )
+}
+
+/** Detached, or inert while its exit animation finishes. */
+const isLeaving = (element: HTMLElement, root: HTMLElement | null) => {
+  if (!element.isConnected) return true
+  const inert = element.closest('[inert]')
+  return !!inert && inert !== root && !!root?.contains(inert)
 }
 
 const itemMenuPosition = (target: HTMLElement) => {
@@ -542,7 +549,7 @@ export const TabManager = ({
         model.focusedItem,
         pickerVisible,
       )
-      const target = rootRef.current?.querySelector<HTMLElement>(selector)
+      const target = findFocusTarget(rootRef.current, selector)
       target?.focus({ preventScroll: true })
       if (pendingKeyboardFocus.current)
         target?.scrollIntoView?.({ block: 'nearest' })
@@ -551,8 +558,9 @@ export const TabManager = ({
       const owner = physicalFocusOwner.current
       if (
         owner &&
-        !owner.isConnected &&
-        document.activeElement === document.body
+        isLeaving(owner, rootRef.current) &&
+        (document.activeElement === document.body ||
+          document.activeElement === owner)
       ) {
         focusModelItem()
       }
@@ -1068,8 +1076,8 @@ export const TabManager = ({
             menuRef.current?.contains(next as Node))
         )
           return
-        // A removed owner remains recorded until focus recovery observes its detach.
-        if ((event.target as HTMLElement).isConnected)
+        // A leaving owner remains recorded until focus recovery replaces it.
+        if (next || !isLeaving(event.target as HTMLElement, rootRef.current))
           physicalFocusOwner.current = null
       }}
       onKeyDownCapture={keyDown}

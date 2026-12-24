@@ -43,7 +43,7 @@ import { useSurface, useSurfaceInputOwner } from '../../Surface'
 import { getGroupColorClasses } from '../../tab-group/tabGroupColors'
 import { useShouldReduceMotion } from '../../useShouldReduceMotion'
 import { cn } from '../../utils/cn'
-import { getTabManagerFocusSelector } from '../itemFocus'
+import { findFocusTarget, getTabManagerFocusSelector } from '../itemFocus'
 import {
   followsMoveWithShift,
   isCrossWindowMove,
@@ -356,7 +356,7 @@ export const TabManagerActionBar = ({
       const target =
         origin?.isConnected && !origin.closest('[inert],[aria-hidden="true"]')
           ? origin
-          : (manager?.querySelector<HTMLElement>(latestFocusSelector.current) ??
+          : (findFocusTarget(manager, latestFocusSelector.current) ??
             manager?.querySelector<HTMLElement>(
               '[data-action-bar-menu-trigger]',
             ))
